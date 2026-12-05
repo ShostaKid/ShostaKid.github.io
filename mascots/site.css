@@ -1,0 +1,335 @@
+/* ShostaKid Mascot Zoo — Page & Integration Styles (GPL-3.0) */
+#page-mascots {
+  background: var(--cream);
+  color: var(--ink);
+}
+.mz-wrap {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 2.6rem 1.5rem 5rem;
+}
+.mz-head {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 2.4rem;
+}
+.mz-eyebrow {
+  font-family: var(--font-ui, var(--f-sans, sans-serif));
+  font-size: 0.72rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold-dark, var(--gold));
+  margin-bottom: 0.55rem;
+}
+.mz-title {
+  font-family: var(--f-display, Georgia, serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(2rem, 4.5vw, 3rem);
+  line-height: 1.15;
+  color: var(--ink);
+  margin-bottom: 0.7rem;
+}
+.mz-lead {
+  font-family: var(--f-serif, Georgia, serif);
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: var(--ink2);
+}
+
+/* Control bar */
+.mz-panel {
+  background: var(--cream2);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 1.25rem 1.4rem;
+  margin-bottom: 2rem;
+}
+.mz-panel-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--hair, var(--border));
+  margin-bottom: 1rem;
+}
+.mz-panel-title {
+  font-family: var(--font-ui, var(--f-sans, sans-serif));
+  font-size: 0.74rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--ui-head, var(--gold-dark));
+  font-weight: 600;
+}
+.mz-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.mz-btn {
+  background: var(--cream);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 0.45rem 0.85rem;
+  font-family: var(--font-ui, var(--f-sans, sans-serif));
+  font-size: 0.78rem;
+  letter-spacing: 0.4px;
+  cursor: pointer;
+  transition: border-color 0.18s, color 0.18s, background 0.18s;
+}
+.mz-btn:hover {
+  border-color: var(--gold);
+  color: var(--gold-dark, var(--gold));
+}
+.mz-btn.is-primary {
+  background: var(--ui-head, var(--gold));
+  border-color: var(--ui-head, var(--gold));
+  color: var(--on-head, #FAF7F0);
+}
+.mz-btn.is-primary:hover {
+  opacity: 0.9;
+  color: var(--on-head, #FAF7F0);
+}
+
+.mz-controls-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 1rem 1.25rem;
+  margin-bottom: 1rem;
+}
+.mz-field label {
+  display: block;
+  font-size: 0.74rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--ink3);
+  margin-bottom: 0.4rem;
+}
+.mz-seg {
+  display: inline-flex;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  overflow: hidden;
+  background: var(--cream);
+}
+.mz-seg button {
+  background: transparent;
+  color: var(--ink2);
+  border: none;
+  border-right: 1px solid var(--border);
+  padding: 0.42rem 0.78rem;
+  font-family: var(--font-ui, var(--f-sans, sans-serif));
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+.mz-seg button:last-child { border-right: none; }
+.mz-seg button.active {
+  background: var(--ui-head, var(--gold));
+  color: var(--on-head, #FAF7F0);
+}
+
+/* Prop chips */
+.mz-props-label {
+  font-size: 0.74rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--ink3);
+  margin-bottom: 0.5rem;
+}
+.mz-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+.mz-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.34rem 0.68rem;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  background: var(--cream);
+  color: var(--ink2);
+  font-size: 0.8rem;
+  cursor: pointer;
+  user-select: none;
+  transition: border-color 0.15s, color 0.15s;
+}
+.mz-chip input { accent-color: var(--gold); cursor: pointer; }
+.mz-chip.on { border-color: var(--gold); color: var(--ink); }
+
+/* Mascot cards */
+.mz-section-h {
+  font-family: var(--f-display, Georgia, serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.5rem;
+  color: var(--ink);
+  margin: 0.4rem 0 1rem;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.mz-section-note {
+  font-family: var(--font-ui, var(--f-sans, sans-serif));
+  font-style: normal;
+  font-size: 0.8rem;
+  color: var(--ink3);
+}
+.mz-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2.6rem;
+}
+.mz-card {
+  background: var(--cream2);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 1rem 1.05rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  transition: border-color 0.18s, opacity 0.18s;
+}
+.mz-card.is-on {
+  border-color: var(--gold);
+}
+.mz-card:not(.is-on) {
+  opacity: 0.66;
+}
+.mz-card-top {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+.mz-portrait {
+  width: 68px;
+  height: 58px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--cream);
+  border: 1px solid var(--hair, var(--border));
+  border-radius: 4px;
+}
+.mz-portrait canvas {
+  image-rendering: pixelated;
+  display: block;
+}
+.mz-card-meta { flex: 1; min-width: 0; }
+.mz-card-name {
+  font-family: var(--f-serif, Georgia, serif);
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1.25;
+}
+.mz-card-ref {
+  font-size: 0.74rem;
+  color: var(--gold-dark, var(--gold));
+  margin-top: 2px;
+}
+.mz-card-bio {
+  font-family: var(--f-serif, Georgia, serif);
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--ink2);
+  flex: 1;
+}
+.mz-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--hair, var(--border));
+  font-size: 0.76rem;
+  color: var(--ink3);
+}
+.mz-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  cursor: pointer;
+  color: var(--ink);
+  font-weight: 500;
+}
+.mz-switch input {
+  accent-color: var(--gold);
+  width: 15px;
+  height: 15px;
+  cursor: pointer;
+}
+
+/* Credits block */
+.mz-credits {
+  background: var(--cream2);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 1.4rem 1.5rem;
+}
+.mz-credits h3 {
+  font-family: var(--f-display, Georgia, serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.35rem;
+  margin-bottom: 0.6rem;
+  color: var(--ink);
+}
+.mz-credits p {
+  font-family: var(--f-serif, Georgia, serif);
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--ink2);
+  margin-bottom: 0.85rem;
+}
+.mz-credit-list {
+  list-style: none;
+  display: grid;
+  gap: 0.55rem;
+  margin-bottom: 0.9rem;
+}
+.mz-credit-list li {
+  font-size: 0.85rem;
+  color: var(--ink2);
+  padding-left: 0.9rem;
+  position: relative;
+}
+.mz-credit-list li::before {
+  content: '✦';
+  position: absolute;
+  left: 0;
+  color: var(--gold);
+  font-size: 0.7rem;
+  top: 2px;
+}
+.mz-credits a {
+  color: var(--ui-head, var(--gold-dark));
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.mz-credits-note {
+  font-size: 0.78rem !important;
+  color: var(--ink3) !important;
+  margin-bottom: 0 !important;
+}
+
+/* Navbar placement: ensure <nav> can anchor the pixel lane cleanly */
+nav.mz-has-zoo {
+  overflow: visible;
+}
+.sk-mascot-zoo.is-navbar {
+  pointer-events: none;
+}
+
+@media (max-width: 768px) {
+  .mz-wrap { padding: 1.6rem 1rem 4.5rem; }
+  .mz-grid { grid-template-columns: 1fr; }
+}

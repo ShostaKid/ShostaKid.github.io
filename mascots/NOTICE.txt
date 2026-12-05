@@ -1,0 +1,25 @@
+ShostaKid Pixel Mascot Zoo — License & Attribution Notice
+=========================================================
+
+Files in this `mascots/` directory are licensed under the GNU General Public
+License v3.0 (GPL-3.0-only).
+
+Adapted on 2026-12-05 from:
+  - Project: Obsidian Prism
+    Author:  RMvdesi
+    Source:  https://github.com/RMvdesi/obsidian-prism
+    License: GNU General Public License v3.0 (GPL-3.0-only)
+
+Preserved Upstream MIT Credits:
+  - 0DNANCY/agy-claude-style (https://github.com/0DNANCY/agy-claude-style)
+    Copyright (c) 2026 0DNANCY — MIT License
+  - wp3171216237/dsh-TUI (https://github.com/wp3171216237/dsh-TUI)
+    Copyright (c) 2026 chimney (@wp3171216237) — MIT License (Deepy whale reference)
+
+Original Addition:
+  - `shosta` (Baroque Black Cat with powdered wig & round glasses): custom
+    variant created for ShostaKid.github.io.
+
+Non-Endorsement:
+  Independent personal website adaptation; not affiliated with or endorsed by
+  RMvdesi, Anthropic, or Google LLC.
