@@ -146,6 +146,8 @@
 
   const _A = decodeSpriteAtlas(SPRITE_ATLAS_RAW);
   const CLAWD_PARTS = _A.c;
+  CLAWD_PARTS.body.loaf = CLAWD_PARTS.body.squash2;
+  CLAWD_PARTS.eyes.loafShut = { ...CLAWD_PARTS.eyes.shut, oy: 6 };
   const CAT_PARTS = { shadow: CLAWD_PARTS.shadow, ..._A.k, mouth: CLAWD_PARTS.mouth, legs: CLAWD_PARTS.legs };
   CAT_PARTS.body.squash = CLAWD_PARTS.body.squash;
   for (const [ek, ef] of Object.entries(CLAWD_PARTS.eyes)) {
@@ -241,13 +243,15 @@
         sprite = MINI_ANIM_FRAMES[actor.id].walkB;
       } else if ((actor.state === 'happy' || actor.state === 'drag') && tick % 2 === 0) {
         sprite = MINI_ANIM_FRAMES[actor.id].trick;
+      } else if (actor.state === 'sleep') {
+        sprite = { ...sprite, oy: sprite.oy + 2 };
       }
       bodyLayers.push(CLAWD_PARTS.shadow.w12);
       bodyLayers.push(sprite);
       if (actor.state === 'happy') {
         fxLayers.push(actor.happySym === 'note' ? SYMS.note : SYMS.heart);
       } else if (actor.state === 'sleep') {
-        fxLayers.push(tick % 6 < 3 ? SYMS.dozeZ0 : SYMS.dozeZ1);
+        fxLayers.push(tick % 8 < 4 ? SYMS.dozeZ0 : { ...SYMS.z2, ox: 12, oy: -4 });
       }
       return { bodyLayers, fxLayers };
     }
@@ -270,10 +274,8 @@
         bodyLayers.push(tick % 2 === 0 ? P.legs.flailA : P.legs.flailB);
       } else if (isWalk) {
         bodyLayers.push(tick % 2 === 0 ? P.legs.walkA : P.legs.walkB);
-      } else if (isSquash) {
+      } else if (isSquash || isSleep) {
         bodyLayers.push(P.legs.crouch);
-      } else if (isSleep) {
-        bodyLayers.push(P.legs.tuck);
       } else {
         bodyLayers.push(P.legs.stand);
       }
@@ -355,8 +357,8 @@
       }
       fxLayers.push(actor.happySym === 'note' ? SYMS.note : actor.happySym === 'spark' ? SYMS.spark : SYMS.heart);
     } else if (isSleep) {
-      const zIdx = floor(tick / 4) % 3;
-      fxLayers.push([SYMS.dozeZ0, SYMS.dozeZ1, SYMS.dozeZ2][zIdx]);
+      const zIdx = floor(tick / 5) % 2;
+      fxLayers.push(zIdx === 0 ? { ...SYMS.z2, ox: 11, oy: -1 } : { ...SYMS.z1, ox: 12, oy: -4 });
     } else if (actor.wakeBang > 0) {
       fxLayers.push(SYMS.bang);
     }
@@ -721,7 +723,7 @@
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, width, height);
 
-      const groundY = height - 6;
+      const groundY = height - 1;
 
       // 1. Habitat props
       for (const p of propList) {
@@ -730,7 +732,7 @@
         const rows = part.rows.length;
         const cols = max(...part.rows.map((r) => r.length));
         const oxGrid = p.x / px - cols / 2;
-        const oyGrid = groundY / px - rows;
+        const oyGrid = groundY / px - rows + (readingSleep ? 1 : 0);
         drawLayerSet(ctx, oxGrid, oyGrid, px, SHARED_PROP_PALETTE, [part]);
       }
 
@@ -739,8 +741,9 @@
         const spec = CATALOG[a.id];
         const { bodyLayers, fxLayers } = composeActorLayers(a, tick);
         const bob = a.state === 'walk' && tick % 2 === 1 ? -1 : 0;
+        const sleepSink = (a.state === 'sleep' && readingSleep) ? 1.5 : 0;
         const oxGrid = a.x / px - 8;
-        const oyGrid = (groundY + a.y) / px - 10 + bob;
+        const oyGrid = (groundY + a.y) / px - 10 + bob + sleepSink;
 
         ctx.save();
         if (a.dir < 0) {
