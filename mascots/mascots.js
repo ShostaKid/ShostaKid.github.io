@@ -67,11 +67,11 @@
     'c.mouth!small=6,5:.ss.;yawn=6,5:4s/.ss.|' +
     'c.legs!stand=2,8:.#.#4.#.#.*2;crouch=2,9:.#.#4.#.#.;tuck=2,8:..#.#..#.#..*2;walkA=2,8:.#.s4.#.s./.#6.#3.;walkB=~walkA;flailA=2,8:#3.#..#3.#/#10.#;flailB=2,8:..#.#..#.#../4.#..#4.|' +
     'c.clawL!stub=0,5:##*2;front=0,5:ss*2;up=0,-2:##*2/#.;open=0,4:##/.#/##|' +
-    'c.clawR!stub=14,5:##*2;front=14,5:ss*2;up=14,-2:##*2/.#;open=14,4:##/#./##;waveOut=14,-1:.##*2/#..|' +
+    'c.clawR!stub=14,5:##*2;front=14,5:ss*2;up=14,-2:##*2/.#;open=14,4:##/#./##;waveOut=14,-1:.##*2/#..;write1=@front,13,6;write2=@front|' +
     'k.ears!stand=2,-1:#10.#/##8.##;nod=@stand,2,0;loaf=@stand,2,2;airplane=0,0:##12.##/3#10.3#;twitchL=2,-1:11.#/##8.##;twitchR=~twitchL|' +
     'k.body!stand=2,1:12#*7;loaf=1,4:.12s./14#*5;stretch=2,0:s11#/12#*2/.11#*2/..10#/12#*2;turnL=2,1:11#s*7;turnR=~turnL;leanR=2,1:.12#*4/12#.*3;leanL=~leanR|' +
     'k.eyes!loafShut=3,6:oo6.oo;loafHalf=4,6:o6.o|' +
-    'k.paws!none=0,0:;cheer=0,2:#14.#*2;up=0,-1:##12.##*2;upR=14,0:##*2|' +
+    'k.paws!none=0,0:;groom1=12,4:ss*2;groom2=@groom1,12,3;cheer=0,2:#14.#*2;up=0,-1:##12.##*2;write1=@groom1,13,5;write2=@groom1,14,6;upR=14,0:##*2|' +
     'k.tail!up=14,3:.s/.#*2/##;sway=14,3:.#*2/s#/#.;curl=14,4:##/.#/s#;loaf=14,6:.#*2/s#;puff=14,2:.#/##*2/s#/#.|' +
     'sh.wig!stand=0,-3:..#.3W..3W.#../.WW#3WVV3W#WW./WV5WVV5WVW/WWV10WVWW/WVW10.WVW/VWW10.WWV/WVW10.WVW/VWW10.WWV/.VW10.WV./..V10.V../6.4W6.;loaf=0,0:..#.3W..3W.#../.WW#3WVV3W#WW./WV5WVV5WVW/WWV10WVWW/WVW10.WVW/VWW10.WWV/.VW10.WV./6.4W6.|' +
     'sh.glasses!stand=2,2:.3g4.3g./gL.L4gL.Lg/gL.Lg..gL.Lg/.3g4.3g.;loaf=2,5:.3g4.3g./gL.L4gL.Lg/gL.Lg..gL.Lg/.3g4.3g.|' +
@@ -85,6 +85,15 @@
     'w.tail!up=13,1:..#..#/..4#/3.##./..3#./.3#../##s3.;sway=13,2:3.#..#/..4#./..3#../.3#3./##s4.;curl=13,3:..#.#./..3#./.3#../##s3.;loaf=13,5:..#.#./.3#../##s3.;puff=13,0:..#..#/..4#/..3#./.3#../3#3./##s3.|' +
     'p!dragonFlame0=14,4:.f./YVf/.f.;dragonFlame1=14,3:..fF./.YVfF/VYYfF/.fF..;dragonFlame2=14,3:3.fF./.fYVfF/VYYfF./..fF..;' +
     'whaleSpout0=5,-3:.B..B./..AA../..BA../..AA..;whaleSpout1=4,-5:.B4.B./B.A..A.B/..AB.BA./3.AA3./3.BA3./3.AA3.;whaleSpout2=3,-5:..B4.B../.A6.A./B3.BB3.B/4.AA4./.B..BA..B./4.AA4.;' +
+    'quill1=15,3:..B/.B./k..;quill2=@quill1,16,4;sheet=12,8:6c/ckk3c/6g;' +
+    'book0=12,4:5B/B3wB/BwgwB/B3wB/5B;book1=12,4:BB.BB/BwBwB/BwgwB/BwBwB/BB.BB;' +
+    'hotCup0=12,3:.m..m./m..m../5D./D3nDD/D3nD./.3D..;hotCup1=12,3:m..m../.m..m./5D./D3nDD/D3nD./.3D..;' +
+    'donut0=12,4:.3p./pywpp/pp.pn/5n/.3n.;donut1=12,4:.pp../pyw../pp.pn/5n/.3n.;' +
+    'fishDish=11,7:.PPsPP./7D/.5D.;fishBone=11,7:.M.M.M./7D/.5D.;' +
+    'bowl=12,7:5w/DBwBD/.3D.;chop1=12,4:3.n/..n./.n../n3.;chop2=12,3:3.n/..n./.n../w3.;' +
+    'bfUp=13,-4:B3.B/BB.BB/.BkB./..k..;bfDn=13,-4:5.*2/BBkBB/.BkB.;bfRest=7,-3:..B../.BB../..k..;' +
+    'bulbOff=5,-8:..gg../.g..g.*2/..cc..;bulbOn=5,-9:y.yy.y/.yVVy./y4Vy/..yy../..cc..;' +
+    'micHand=13,2:.ZZ./ZwZZ/.gg./..g.*2;blueprint=12,2:7B/B4EBB/BE3BEB/B4EBB/BE3BEB/7B;' +
     'habCactus=0,0,g:3.P3./..lGl../l.lGl../lGlGl.l/..lGlGl/.5n./..3n..;' +
     'habLamp=0,0,g:3.yy3./..lYYl../.lYVVYl./.l4Vl./..yVVy../3.zy3./3.z4./..zzy3./.l4zl.;' +
     'habLantern=0,0,g:3.kk3./..k..k../..4y../.l.VV.l./.lbVVbl./.lbYYbl./.l.ff.l./..4y../.nyYYyn./.6n.;' +
@@ -232,6 +241,17 @@
     }
   }
 
+  const SPECIES_ACTS = {
+    shosta: ['write', 'read', 'coffee', 'fish', 'idea', 'stretch', 'sing'],
+    cat:    ['fish', 'butterfly', 'donut', 'stretch', 'read', 'coffee'],
+    clawd:  ['write', 'blueprint', 'idea', 'donut', 'coffee', 'noodles', 'sing'],
+    dragon: ['flame', 'read', 'butterfly', 'idea', 'stretch'],
+    whale:  ['spout', 'butterfly', 'sing', 'donut', 'idea'],
+    wizard: ['trick'],
+    cowboy: ['trick'],
+    shades: ['trick'],
+  };
+
   function composeActorLayers(actor, tick) {
     const spec = CATALOG[actor.id];
     const bodyLayers = [];
@@ -241,7 +261,7 @@
       let sprite = MINI_SPRITES[actor.id];
       if (actor.state === 'walk' && tick % 2 === 1) {
         sprite = MINI_ANIM_FRAMES[actor.id].walkB;
-      } else if ((actor.state === 'happy' || actor.state === 'drag') && tick % 2 === 0) {
+      } else if ((actor.state === 'happy' || actor.state === 'drag' || actor.state === 'act') && tick % 2 === 0) {
         sprite = MINI_ANIM_FRAMES[actor.id].trick;
       } else if (actor.state === 'sleep') {
         sprite = { ...sprite, oy: sprite.oy + 2 };
@@ -250,6 +270,8 @@
       bodyLayers.push(sprite);
       if (actor.state === 'happy') {
         fxLayers.push(actor.happySym === 'note' ? SYMS.note : SYMS.heart);
+      } else if (actor.state === 'act') {
+        fxLayers.push(actor.id === 'wizard' ? SYMS.spark : SYMS.note);
       } else if (actor.state === 'sleep') {
         fxLayers.push(tick % 8 < 4 ? SYMS.dozeZ0 : { ...SYMS.z2, ox: 12, oy: -4 });
       }
@@ -262,6 +284,9 @@
     const isHappy = actor.state === 'happy';
     const isDrag = actor.state === 'drag';
     const isSquash = actor.state === 'land';
+    const isAct = actor.state === 'act';
+    const act = isAct ? actor.actKind : '';
+    const actPhase = floor(tick / 3) % 2;
 
     // Shadow (hide while high in air)
     if (actor.y > -12) {
@@ -284,8 +309,8 @@
     // Tail (cat, dragon, whale)
     if (P.tail) {
       if (isSleep) bodyLayers.push(P.tail.loaf || P.tail.curl);
-      else if (isHappy || isDrag) bodyLayers.push(tick % 2 === 0 ? P.tail.puff : P.tail.up);
-      else if (isWalk) bodyLayers.push(tick % 2 === 0 ? P.tail.sway : P.tail.up);
+      else if (isHappy || isDrag || (isAct && (act === 'stretch' || act === 'flame' || act === 'spout'))) bodyLayers.push(tick % 2 === 0 ? P.tail.puff : P.tail.up);
+      else if (isWalk || isAct) bodyLayers.push(tick % 2 === 0 ? P.tail.sway : P.tail.up);
       else bodyLayers.push(tick % 8 < 4 ? P.tail.up : P.tail.sway);
     }
 
@@ -293,6 +318,7 @@
     let body = P.body.stand;
     if (isSleep && P.body.loaf) body = P.body.loaf;
     else if (isSquash && P.body.squash) body = P.body.squash;
+    else if (isAct && act === 'stretch' && P.body.stretch) body = P.body.stretch;
     else if (isHappy && P.body.tall && tick % 2 === 0) body = P.body.tall;
     else if (isWalk && P.body.leanR && tick % 4 === 1) body = P.body.leanR;
     bodyLayers.push(body);
@@ -301,7 +327,7 @@
     if (P.ears) {
       if (isSleep) bodyLayers.push(P.ears.loaf || P.ears.nod);
       else if (isDrag) bodyLayers.push(P.ears.airplane || P.ears.stand);
-      else if (actor.earTwitch > 0) bodyLayers.push(P.ears.twitchL || P.ears.stand);
+      else if (actor.earTwitch > 0 || (isAct && act === 'butterfly' && actPhase === 1)) bodyLayers.push(P.ears.twitchL || P.ears.stand);
       else bodyLayers.push(P.ears.stand);
     }
 
@@ -310,6 +336,10 @@
       if (isHappy || isDrag) {
         bodyLayers.push(tick % 2 === 0 ? P.clawL.up : P.clawL.open);
         bodyLayers.push(tick % 2 === 0 ? P.clawR.up : P.clawR.waveOut);
+      } else if (isAct && (act === 'write' || act === 'blueprint' || act === 'noodles')) {
+        bodyLayers.push(P.clawL.front, tick % 2 === 0 ? (P.clawR.write1 || P.clawR.front) : (P.clawR.write2 || P.clawR.stub));
+      } else if (isAct && (act === 'coffee' || act === 'donut' || act === 'sing')) {
+        bodyLayers.push(P.clawL.stub, P.clawR.front);
       } else if (isSleep) {
         bodyLayers.push(P.clawL.front, P.clawR.front);
       } else {
@@ -317,6 +347,8 @@
       }
     } else if (P.paws) {
       if (isHappy || isDrag) bodyLayers.push(tick % 2 === 0 ? (P.paws.up || P.paws.cheer) : P.paws.cheer);
+      else if (isAct && (act === 'write' || act === 'read' || act === 'fish')) bodyLayers.push(tick % 2 === 0 ? (P.paws.write1 || P.paws.groom1 || P.paws.none) : (P.paws.write2 || P.paws.groom2 || P.paws.none));
+      else if (isAct && (act === 'coffee' || act === 'donut' || act === 'sing')) bodyLayers.push(P.paws.groom1 || P.paws.none);
       else if (isWalk && P.paws.flap) bodyLayers.push(tick % 2 === 0 ? P.paws.flap : P.paws.none);
       else if (P.paws.none) bodyLayers.push(P.paws.none);
     }
@@ -325,8 +357,12 @@
     let eyes = P.eyes.open;
     if (isSleep) {
       eyes = P.eyes.loafShut || P.eyes.shut;
-    } else if (isHappy) {
+    } else if (isHappy || (isAct && (act === 'fish' || act === 'donut' || act === 'stretch' || act === 'sing'))) {
       eyes = P.eyes.happy;
+    } else if (isAct && (act === 'butterfly' || act === 'idea')) {
+      eyes = P.eyes.up || P.eyes.open;
+    } else if (isAct && (act === 'write' || act === 'read' || act === 'blueprint' || act === 'noodles')) {
+      eyes = P.eyes.openR || P.eyes.open;
     } else if (isDrag) {
       eyes = P.eyes.wide;
     } else if (actor.blink > 0) {
@@ -346,16 +382,45 @@
       bodyLayers.push(isSleep ? P.glasses.loaf : P.glasses.stand);
     }
 
-    // Special species fx & symbols
+    // Special species fx, activities & symbols
     if (isHappy) {
       if (actor.id === 'dragon') {
-        const fl = [PROPS.dragonFlame0, PROPS.dragonFlame1, PROPS.dragonFlame2][tick % 3];
-        bodyLayers.push(fl);
+        bodyLayers.push([PROPS.dragonFlame0, PROPS.dragonFlame1, PROPS.dragonFlame2][tick % 3]);
       } else if (actor.id === 'whale') {
-        const sp = [PROPS.whaleSpout0, PROPS.whaleSpout1, PROPS.whaleSpout2][tick % 3];
-        bodyLayers.push(sp);
+        bodyLayers.push([PROPS.whaleSpout0, PROPS.whaleSpout1, PROPS.whaleSpout2][tick % 3]);
       }
       fxLayers.push(actor.happySym === 'note' ? SYMS.note : actor.happySym === 'spark' ? SYMS.spark : SYMS.heart);
+    } else if (isAct) {
+      if (act === 'write') {
+        bodyLayers.push(PROPS.sheet, tick % 2 === 0 ? PROPS.quill1 : PROPS.quill2);
+        if (actor.id === 'shosta' && actPhase === 1) fxLayers.push(SYMS.note);
+      } else if (act === 'blueprint') {
+        bodyLayers.push(PROPS.blueprint, tick % 2 === 0 ? PROPS.quill1 : PROPS.quill2);
+      } else if (act === 'read') {
+        bodyLayers.push(actPhase === 0 ? PROPS.book0 : PROPS.book1);
+      } else if (act === 'coffee') {
+        bodyLayers.push(actPhase === 0 ? PROPS.hotCup0 : PROPS.hotCup1);
+      } else if (act === 'donut') {
+        bodyLayers.push(actor.timer < 1.8 ? PROPS.donut1 : PROPS.donut0);
+      } else if (act === 'fish') {
+        bodyLayers.push(actor.timer < 1.5 ? PROPS.fishBone : PROPS.fishDish);
+      } else if (act === 'noodles') {
+        bodyLayers.push(PROPS.bowl, tick % 2 === 0 ? PROPS.chop1 : PROPS.chop2);
+      } else if (act === 'butterfly') {
+        bodyLayers.push(actor.timer < 1.5 ? PROPS.bfRest : (tick % 2 === 0 ? PROPS.bfUp : PROPS.bfDn));
+      } else if (act === 'idea') {
+        bodyLayers.push(actor.timer < 2.2 ? PROPS.bulbOn : PROPS.bulbOff);
+        if (actor.timer < 2.2) fxLayers.push(SYMS.spark);
+      } else if (act === 'sing') {
+        bodyLayers.push(PROPS.micHand);
+        if (actPhase === 1) fxLayers.push(SYMS.note);
+      } else if (act === 'flame') {
+        bodyLayers.push([PROPS.dragonFlame0, PROPS.dragonFlame1, PROPS.dragonFlame2][tick % 3]);
+      } else if (act === 'spout') {
+        bodyLayers.push([PROPS.whaleSpout0, PROPS.whaleSpout1, PROPS.whaleSpout2][tick % 3]);
+      } else if (act === 'stretch') {
+        if (actPhase === 1) fxLayers.push(SYMS.spark);
+      }
     } else if (isSleep) {
       const zIdx = floor(tick / 5) % 2;
       fxLayers.push(zIdx === 0 ? { ...SYMS.z2, ox: 11, oy: -1 } : { ...SYMS.z1, ox: 12, oy: -4 });
@@ -505,6 +570,7 @@
         lookDir: 0,
         wakeBang: 0,
         happySym: 'heart',
+        actKind: '',
         idleCount: 0,
       };
     }
@@ -669,30 +735,37 @@
             a.timer = 9999;
             continue;
           }
-          if (a.state === 'happy' || a.state === 'land') {
+          if (a.state === 'happy' || a.state === 'land' || a.state === 'act') {
             a.state = 'idle';
-            a.timer = 1.2 + random() * 2.0;
+            a.actKind = '';
+            a.timer = 1.0 + random() * 1.8;
           } else if (a.state === 'sleep') {
             a.state = 'idle';
-            a.timer = 1.5 + random() * 2.0;
+            a.timer = 1.2 + random() * 1.8;
             a.idleCount = 0;
           } else if (a.state === 'walk') {
             a.state = 'idle';
-            a.timer = 1.4 + random() * 3.0;
+            a.timer = 0.8 + random() * 1.6;
             a.idleCount++;
           } else {
-            // From idle: either walk, nap, or keep chilling
+            // From idle: do a fun activity, walk, or nap
             const r = random();
-            if (a.idleCount >= 2 && r < 0.42) {
+            const acts = SPECIES_ACTS[a.id];
+            if (acts && acts.length && r < 0.52) {
+              a.state = 'act';
+              a.actKind = acts[floor(random() * acts.length)];
+              a.timer = a.actKind === 'trick' ? (2.0 + random() * 1.5) : (3.4 + random() * 2.6);
+              a.idleCount = 0;
+            } else if (a.idleCount >= 3 && r < 0.68) {
               a.state = 'sleep';
-              a.timer = 6.0 + random() * 7.0;
-            } else if (!reducedMotion && r < 0.85) {
+              a.timer = 5.0 + random() * 5.0;
+            } else if (!reducedMotion && r < 0.94) {
               a.state = 'walk';
               if (random() < 0.45) a.dir = -a.dir;
-              a.timer = 2.0 + random() * 4.5;
+              a.timer = 1.8 + random() * 3.8;
             } else {
               a.state = 'idle';
-              a.timer = 1.5 + random() * 2.5;
+              a.timer = 1.0 + random() * 1.6;
               a.idleCount++;
             }
           }
