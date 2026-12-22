@@ -26,7 +26,9 @@ let currentPage='home', prevPage='home', musicPlaying=false;
 let currentFic=0, currentChapter=0;
 // Bài nhạc đang phát {source,url,start} — để biết khi nào KHÔNG cần dựng lại player.
 let nhacDangPhat = null;
-const REPO = 'https://raw.githubusercontent.com/lavaknight2017-rgb/ShostaKid.github.io/main/';
+// Bản dự phòng chương (.txt) khi không gọi được DB: đọc từ chính site này (content/chapters/),
+// không còn phụ thuộc bản sao ở repo lavaknight2017-rgb. 63 file đã đối chiếu: khớp từng byte.
+const REPO = 'content/chapters/';
 
 // --- Scroll progress bar ---
 window.addEventListener('scroll', () => {

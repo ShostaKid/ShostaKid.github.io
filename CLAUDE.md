@@ -30,11 +30,26 @@ phải tính đến việc nó cũng sẽ dùng chung backend.
     Supabase (tài khoản, comment, kudos, bookmark, form Post...).
   - Hai file JS giao tiếp qua `window.*` (khoảng 37 chỗ gán) — xem "Tách file".
 - Nội dung truyện: đọc từ **`chapters.content` trong Supabase** (bước 6), vẫn qua
-  `txtToHtml()` để dựng HTML. File `.txt` ở gốc repo (63 file) **giữ lại làm dự
+  `txtToHtml()` để dựng HTML. File `.txt` trong `content/chapters/` (63 file) **giữ lại làm dự
   phòng** khi không gọi được DB — chủ repo đã chốt không xoá.
 - Nhạc nền per-chapter: file audio host trên **GitHub Releases** (tag `music-v1`),
   phát bằng `<audio>` với `start`/`end` offset.
 - State phía client: `localStorage` (`sk-continue` = vị trí đọc dở, `sk-fontsize`).
+
+### Cấu trúc thư mục (cập nhật 12/2026)
+
+Từ 12/2026 file không còn nằm hết ở gốc repo:
+
+- Gốc: `index.html`, `commissions.html`, `fics.json` (Action ghi, `app.js` fetch tương đối — **không chuyển**),
+  `favicon.svg`, `apple-touch-icon.png`, `README.md`, `LICENSE`, `CLAUDE.md`.
+- `assets/css/` — `style.css`, `redesign.css`, `commissions.css`.
+- `assets/js/` — `app.js`, `accounts.js`, `redesign.js`, `rehearsal.js`, `notes.js`, `notes-admin.js`, `commissions.js`.
+- `content/chapters/` — 63 file `.txt` (dự phòng).
+- `supabase/migrations/` — file SQL migration lưu lại (30, 31).
+- Giữ nguyên: `fics/`, `scripts/`, `mascots/`, `.github/workflows/`.
+
+Thêm file CSS/JS mới thì đặt vào `assets/` và nạp bằng đường dẫn `assets/...?v=1`.
+Phần "Tách file" bên dưới là lịch sử, đường dẫn trong đó là đường dẫn cũ ở gốc.
 
 ### Tách file (28/09/2026)
 
@@ -77,7 +92,7 @@ Có **hai nguồn song song, phải sửa cả hai khi thêm/sửa fic**:
    music:                               # object đơn HOẶC array song song với chapters
      - {source: github, url: ..., start: 15}
    musicName: Shostakovich - Piano concerto no.2   # string HOẶC array
-   files: [Piano concerto 2.1.txt, ...] # tên file .txt ở gốc repo, theo thứ tự chapter
+   files: [Piano concerto 2.1.txt, ...] # tên file .txt trong content/chapters/, theo thứ tự chapter
    chapters: [Movement I, Movement II]  # tên chapter, cùng độ dài với files
    ```
 
@@ -105,8 +120,8 @@ Action dựng lại `fics.json`. Cách kiểm nhanh xem có lệch không: băm
   gắn trên `014-impromptu-no2` (nội dung cuckold: Cyrene đi với "bạn" Khaslana,
   còn Phainon nghĩ khác) → đó là hai ship khác nhau, gộp lại là làm hỏng nghĩa
   của truyện. Chỉ sửa lỗi gõ `Cyrne` → `Cyrene`.
-- `const REPO` (dòng ~911) trỏ raw content sang tài khoản khác:
-  `lavaknight2017-rgb/ShostaKid.github.io`. Nội dung truyện đang được tải từ đó.
+- ~~`const REPO` trỏ raw content sang `lavaknight2017-rgb/ShostaKid.github.io`~~ — **12/2026:
+  đổi thành `'content/chapters/'`** (đọc ngay trên site này). 63 file ở hai nơi đã đối chiếu khớp từng byte.
 - ~~Khoá anon của project cũ `ggbahdhmtgaemgblfdum` nằm trong `index.html`~~ —
   **đã xoá ở bước 4** cùng toàn bộ khối comment cũ. Project đó (ap-south-1) đang
   paused và không còn được tham chiếu ở đâu trong repo.
@@ -177,7 +192,7 @@ Migration đã chạy, theo thứ tự:
 28. `suite_iv_description`
 29. `create_notes_listening_room`
 30. `work_subscriptions_and_chapter_notify`
-31. `notes_source_youtube` (nới `notes_source_check` thêm `youtube`; file gốc `scripts/notes/migration_31_notes_source_youtube.sql`)
+31. `notes_source_youtube` (nới `notes_source_check` thêm `youtube`; file gốc `supabase/migrations/migration_31_notes_source_youtube.sql`)
 
 (Bốn migration `import_*` chạy một lần lúc nhập dữ liệu, đã dọn — không đánh số ở đây.)
 
@@ -917,9 +932,9 @@ cùng truyện dùng chung một lượt gọi. Chống vẽ đè khi lật truy
 - Chuyển nhạc/ảnh từ GitHub Releases sang Supabase Storage. Cột `chapters.music`
   đã có dữ liệu nhưng frontend chưa dùng — vẫn lấy nhạc từ `fics.json`.
   Bucket `avatars` làm mẫu được.
-- `const REPO` trỏ raw content sang `lavaknight2017-rgb/...` — chủ repo xác nhận
-  đó là tài khoản cá nhân của mình, không phải người lạ, **không cần xử lý**.
-  Đường dẫn này giờ chỉ dùng ở nhánh dự phòng khi DB không gọi được.
+- `const REPO` (12/2026) = `'content/chapters/'` trong `assets/js/app.js`; trước đó trỏ raw content
+  sang `lavaknight2017-rgb/...` (tài khoản cá nhân của chủ repo).
+  Đường dẫn này chỉ dùng ở nhánh dự phòng khi DB không gọi được.
 - **`is_restricted` vẫn hở một đường:** file `.txt` nằm công khai trên GitHub
   (ở cả hai repo), nên ai gõ thẳng raw URL vẫn đọc được. Chủ repo **đã chốt giữ
   file `.txt` làm dự phòng**, chấp nhận đánh đổi này. Muốn bịt thì phải xoá file —
@@ -1653,7 +1668,7 @@ Qua mốc 1280px thì listener `matchMedia` có sẵn gọi lại `renderWorks()
 
 - Nút **✉ Email me new movements** cạnh Kudos/Bookmark (`#btn-notify`, accounts.js). Khách bấm → sang trang đăng nhập
   (`sk-return-fic`, như Bookmark). Bảng chưa đọc được (chưa có migration / lỗi) thì nút tự ẩn với thành viên.
-- **Migration 30** (đã chạy 23/10/2026; file gốc `scripts/notify/migration_30_work_subscriptions.sql`): bảng `work_subscriptions(user_id, work_id, unsub_token, created_at)`
+- **Migration 30** (đã chạy 23/10/2026; file gốc `supabase/migrations/migration_30_work_subscriptions.sql`): bảng `work_subscriptions(user_id, work_id, unsub_token, created_at)`
   (RLS chỉ thấy/đăng ký/huỷ của mình, đăng ký đòi `can_read_work`; GRANT theo cột — client không đọc được `unsub_token`); cột
   `chapters.notified_at` (mọi chương cũ đặt sẵn = đã báo); `app_private.secrets` thêm `notify_secret`; ba hàm SECURITY DEFINER:
   `notify_pending(secret)` → JSON các chương đã đăng mà `notified_at` null (kèm email + token người nhận), `notify_mark_sent(secret, ids)`,
