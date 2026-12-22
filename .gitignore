@@ -1,0 +1,28 @@
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors
+.vscode/
+.idea/
+*.swp
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Local secrets and environment files (never commit these)
+.env
+.env.*
+
+# Node, if a tool ever needs it
+node_modules/
+
+# Supabase CLI local files
+supabase/.temp/
+.supabase/
+
+# Logs
+*.log

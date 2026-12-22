@@ -1682,7 +1682,7 @@ Qua mốc 1280px thì listener `matchMedia` có sẵn gọi lại `renderWorks()
 - **`redesign.js`** (nạp ngay sau `app.js`): định nghĩa lại `renderHome` / `renderWorks` / `chonNgauNhien` / `toggleFloatingButtons`,
   và **bọc** `openFic`, `updateChapterNav`, `showPage`, `applyLang`, `saveReadingProgress` bằng `window.X = function(){ gốc(); thêm(); }`.
   Tên mới đều có tiền tố `rd`. Đừng khai báo trùng tên `let/const` với `app.js` (chung phạm vi toàn cục).
-- **Màn chào podium/piano đã bỏ** (`welcome.js` và `score.js` không còn được nạp, file vẫn để lại). **Mọi lối vào, kể cả link gốc, đi qua
+- **Màn chào podium/piano đã bỏ** (`welcome.js` và `score.js` không còn được nạp, đã xoá khỏi repo 12/2026; CSS cũ của chúng trong `style.css` chưa dọn). **Mọi lối vào, kể cả link gốc, đi qua
   tấm rèm `dungRem()`** — rèm chính là cú chạm mở khoá nhạc. Trừ `?vao=1` và `#unsub=` như cũ. Rèm của trang không phải truyện chờ cờ `daDinhTuyen`.
 - **Home**: phần đầu tối có khuông nhạc, đang đọc dở, Latest works, **Favorite Children = mọi truyện `featured`, hiện hết một lượt**, dải Opus,
   Most loved, khung Commission.
@@ -1751,4 +1751,4 @@ Trước đây nhánh YouTube chỉ là một `<iframe>` thô: không tạm dừ
 - **Rủi ro cần biết:** điều khoản API của YouTube yêu cầu player nhúng ≥ 200×200 và không được ẩn. Ẩn player đi ngược điều khoản đó; video có thể bị chặn nhúng bất cứ lúc nào.
   Quảng cáo phụ thuộc video / vùng / tài khoản người nghe nên kết quả test không đảm bảo mãi.
 - Chưa kiểm với YouTube thật trong môi trường dev (không tải được player); đã kiểm toàn bộ logic với IFrame API giả lập (tạm dừng, phát lại, lặp đoạn, hết bài, chặn nhúng,
-  chặn tự phát, cùng bài khác mốc, Chamber). `yt-test.html` (trang thử nội bộ, không link từ đâu) vẫn còn trên `main` — xoá khi không cần nữa.
+  chặn tự phát, cùng bài khác mốc, Chamber). `yt-test.html` (trang thử nội bộ, không link từ đâu) đã xoá khỏi repo 12/2026; xem lại trong lịch sử git nếu cần.
