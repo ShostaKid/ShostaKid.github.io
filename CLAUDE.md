@@ -220,10 +220,12 @@ không cần giao diện. Đã thử thật và lọt cả truyện lẫn chươ
 trang Works chỉ vì bộ lọc `legacy_id` ở frontend tình cờ loại ra, tức là may chứ
 không phải thiết kế. Đã đổi thành `is_admin() and author_id = auth.uid()`.
 
-**Còn một lỗ cùng loại chưa bịt:** policy `tags: user dang nhap duoc tao tag` có
-điều kiện `true`, nên người lạ vẫn tạo được hàng rác trong bảng `tags`. Họ không
-gắn được tag vào truyện của người khác (`work_tags` đòi `owns_work`), nên tác hại
-chỉ là rác. **Chưa sửa vì chủ repo chưa duyệt riêng mục này.**
+**Lỗ cùng loại ở bảng `tags` cũng đã bịt (migration 14 `restrict_tag_creation_to_admin`,
+2026-08-30).** Policy cũ `tags: user dang nhap duoc tao tag` có điều kiện `true`, ai
+đăng nhập cũng tạo được hàng rác. Giờ là `tags: chi admin tao tag` (INSERT, `is_admin()`),
+cùng với sửa và xoá cũng chỉ admin. Kiểm lại 2026-12-22 trên DB thật: policy đúng như vậy,
+17 tag đều đang được dùng, không có hàng rác nào. (Bản CLAUDE.md trước ghi "chưa sửa" là
+ghi chú cũ, không đúng nữa.)
 
 ### Nhạc: KHÔNG chuyển sang Supabase Storage — đã chốt bỏ
 
