@@ -702,7 +702,6 @@ footer.rd-ft{display:block;padding:56px 0 32px;background:var(--rd-night);border
 .field label,.stat-label{font-size:12px;}
 .dt-rh-stagehead .lb{font-size:12px;}
 .dt-rh-stagehead .gd .d{font-size:13px;}
-.sc-side .d{font-size:12px;}
 /* bìa thu nhỏ (60–72px) không đủ chỗ cho nhãn fandom ở cỡ đọc được; tên truyện nằm ngay cạnh */
 .rd-resume .rd-cv-top,.rd-loved .rd-cv-top,.rd-bl-cv .rd-cv-top{display:none;}
 /* ngắt dòng: tiêu đề cân, đoạn văn không để dòng cuối mồ côi */
