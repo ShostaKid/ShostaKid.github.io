@@ -8,6 +8,16 @@ A personal, bilingual (English / Vietnamese) fanfiction archive with an AO3-styl
 
 Every work is named after a classical form (Toccata, Nocturne, Concerto, Symphony…), each chapter is a "movement", and many chapters come with their own background music.
 
+## Screenshots
+
+| Home | Works |
+| --- | --- |
+| ![Home page with the ShostaKid title over a music staff](docs/screenshots/home.png) | ![Works page with filters and a work card](docs/screenshots/works.png) |
+
+**Opus**, the catalogue of works laid out by musical form on a turntable:
+
+![Opus page with a record turntable listing musical forms](docs/screenshots/opus.png)
+
 ## Features
 
 **Reading**
@@ -85,6 +95,7 @@ assets/
     rehearsal.js        "In rehearsal" page
     commissions.js      Commissions page script
 content/chapters/       Chapter text of the legacy works (fallback only)
+docs/screenshots/       Screenshots used in this README
 fics/                   One YAML file per legacy work; source for fics.json
 mascots/                Pixel mascots (GPL-3.0, see mascots/NOTICE.txt)
 scripts/                build_fics.py, notify_new_chapters.py, email template
