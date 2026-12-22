@@ -1697,7 +1697,7 @@ Qua mốc 1280px thì listener `matchMedia` có sẵn gọi lại `renderWorks()
 - **`redesign.js`** (nạp ngay sau `app.js`): định nghĩa lại `renderHome` / `renderWorks` / `chonNgauNhien` / `toggleFloatingButtons`,
   và **bọc** `openFic`, `updateChapterNav`, `showPage`, `applyLang`, `saveReadingProgress` bằng `window.X = function(){ gốc(); thêm(); }`.
   Tên mới đều có tiền tố `rd`. Đừng khai báo trùng tên `let/const` với `app.js` (chung phạm vi toàn cục).
-- **Màn chào podium/piano đã bỏ** (`welcome.js` và `score.js` không còn được nạp, đã xoá khỏi repo 12/2026; CSS cũ của chúng trong `style.css` chưa dọn). **Mọi lối vào, kể cả link gốc, đi qua
+- **Màn chào podium/piano đã bỏ** (`welcome.js` và `score.js` không còn được nạp, đã xoá khỏi repo 12/2026; CSS cũ của chúng trong `style.css` và `redesign.css` cũng đã dọn 12/2026, `#intro` giờ là một div rỗng). **Mọi lối vào, kể cả link gốc, đi qua
   tấm rèm `dungRem()`** — rèm chính là cú chạm mở khoá nhạc. Trừ `?vao=1` và `#unsub=` như cũ. Rèm của trang không phải truyện chờ cờ `daDinhTuyen`.
 - **Home**: phần đầu tối có khuông nhạc, đang đọc dở, Latest works, **Favorite Children = mọi truyện `featured`, hiện hết một lượt**, dải Opus,
   Most loved, khung Commission.
