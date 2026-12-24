@@ -89,6 +89,7 @@ assets/
   js/
     app.js              Reader, Home/Works/Opus pages, music, language and theme
     accounts.js         Everything that talks to Supabase (accounts, comments, kudos, posting…)
+    writing-repo.js     "Get from writing repo" picker on the Post form
     redesign.js         Current Home/Works layouts, layered on top of app.js
     notes.js            Chamber listening room
     notes-admin.js      Admin tools for Chamber notes
@@ -100,6 +101,7 @@ fics/                   One YAML file per legacy work; source for fics.json
 mascots/                Pixel mascots (GPL-3.0, see mascots/NOTICE.txt)
 scripts/                build_fics.py, notify_new_chapters.py, email template
 supabase/migrations/    Saved SQL migrations
+supabase/functions/     Edge Functions (writing-repo: read-only bridge to a private drafts repo)
 .github/workflows/      GitHub Actions jobs described above
 CLAUDE.md               Detailed developer notes (in Vietnamese)
 ```

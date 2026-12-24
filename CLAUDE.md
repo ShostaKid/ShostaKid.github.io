@@ -1783,3 +1783,22 @@ Trước đây nhánh YouTube chỉ là một `<iframe>` thô: không tạm dừ
 - Chọn bản mới thay bản đang có link thì **thay tên và xoá Start/End** (thuộc về bản cũ); ô chưa có link thì tên tự gõ được giữ.
 - Ô link là `type="text"` (bàn phím `url` trên điện thoại khó gõ dấu cách). Chữ đang tìm dở mà rời ô thì **trả lại link cũ**, không để lọt vào `chapters.music`.
 - Nghe sự kiện ở `document` vì ô nhạc của chương được chép bằng `innerHTML` lúc chạy.
+
+---
+
+## Lấy fic từ repo viết vào form Post (cập nhật 2026-12-24)
+
+Nút **"Lấy từ repo"** ở đầu form Post (cả fic) và ở từng khối chương (một file). Chỉ **điền ô**, không tự lưu; không có migration.
+
+- **Edge Function `writing-repo`** (`supabase/functions/writing-repo/`) là cầu nối chỉ đọc tới repo viết (private). Khoá GitHub ở secret
+  `WRITING_REPO_TOKEN` (fine-grained, một repo, Contents: Read-only) — hết hạn thì tạo lại và thay secret, không phải deploy lại.
+- **Tên repo viết và tên nhánh KHÔNG được commit** (repo web công khai): chúng nằm trong `config.ts`, đã gitignore, mẫu là `config.example.ts`.
+  Muốn deploy lại thì lấy `config.ts` đang chạy bằng `get_edge_function` trước. Đổi nhánh request cũng là sửa file đó rồi deploy.
+- Deploy với **`verify_jwt = false`** vì project ký JWT bằng ES256; hàm tự kiểm bằng cách gọi `is_admin()` với token của người gọi. Đừng bỏ bước đó.
+  Hàm chỉ trả file `.txt` trong các thư mục khai ở `ROOTS`.
+- **`assets/js/writing-repo.js`** được `accounts.js` import với `?v=` riêng: sửa nó thì tăng số trong câu `import` **và** số của `accounts.js` ở `index.html`.
+  - Mỗi thư mục là một fic; số chương lấy từ mảnh tên file đầu tiên khác nhau giữa các file (`SQ9-III_…`, `ch2_…`, `…_2_…`).
+  - Dòng đậm căn giữa ở đầu file thành tên truyện / tên chương và **bị bỏ khỏi bài**; dòng nhịp in nghiêng giữ lại (đúng thói quen của các truyện đã đăng).
+  - Hai nhánh có cùng fic giống hệt (so sha) thì hiện một lần; khác nội dung thì hiện cả hai kèm nhãn nhánh.
+- **Truyện đã lưu thì không cho đổ cả fic**: thay hết khối chương là mất `chId`, lúc Lưu sẽ xoá các chương đã đăng. Chỉ lấy lại từng chương.
+- Nguồn của chương (`dataset.repo`) chỉ nhớ trong lúc form còn mở; mở lại để sửa thì nút ở chương hiện bảng chọn file.

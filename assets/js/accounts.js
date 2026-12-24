@@ -1,4 +1,5 @@
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+import { ganLayTuRepo } from './writing-repo.js?v=1';
 
 // Project 'ShostaKid update web'. Đây là publishable key — chỉ đọc/ghi được
 // những gì RLS cho phép, an toàn để nằm trong mã nguồn công khai.
@@ -489,12 +490,17 @@ function pwAddChapter(data) {
     pwSay(null);
     moBangChonCho(ta, url);
   });
+  const tuRepo = document.createElement('button');
+  tuRepo.type = 'button'; tuRepo.className = 'mini-btn';
+  tuRepo.dataset.i18n = 'repo_btn_ch';
+  tuRepo.textContent = tr('repo_btn_ch');
+  tuRepo.addEventListener('click', () => pwRepo.chuong(wrap));
   const xoa = document.createElement('button');
   xoa.type = 'button'; xoa.className = 'mini-btn danger';
   xoa.dataset.i18n = 'post_del_ch';
   xoa.textContent = tr('post_del_ch');
-  xoa.addEventListener('click', () => wrap.remove());
-  hang.append(img, imgLink, xoa);
+  xoa.addEventListener('click', () => { pwRepo.roiChuong(wrap); wrap.remove(); });
+  hang.append(tuRepo, img, imgLink, xoa);
 
   const nhanNhac = document.createElement('div');
   nhanNhac.className = 'field-hint';
@@ -514,6 +520,11 @@ function pwAddChapter(data) {
   $('pw-chapters').appendChild(wrap);
   return wrap;
 }
+
+// Lấy fic từ repo viết (private), qua Edge Function writing-repo.
+const pwRepo = ganLayTuRepo({
+  sb, tr, raw, say: pwSay, themChuong: pwAddChapter, daLuu: () => !!pwWorkId
+});
 
 $('pw-add-ch').addEventListener('click', () => pwAddChapter());
 $('pw-add-fandom').addEventListener('click', () => pwThemMuc('fandom'));
@@ -801,6 +812,7 @@ async function pwLoadChoices() {
 // Mở form. Truyền idx để sửa truyện có sẵn, bỏ trống để tạo mới.
 async function loadPostForm(idx) {
   pwSay(null);
+  pwRepo.nap(idx !== undefined && idx !== null);
   await pwLoadChoices();
   $('pw-chapters').textContent = '';
   pwWorkId = null;

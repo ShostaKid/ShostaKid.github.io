@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wdth,wght@0,62.5..100,300..700;1,62.5..100,300..700&family=Noto+Serif+Display:ital,wght@0,400..600;1,400..600&family=Noto+Serif:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=21">
+<link rel="stylesheet" href="assets/css/style.css?v=22">
 <link rel="stylesheet" href="assets/css/redesign.css?v=14">
 <!-- Tải sẵn trang Commission trong lúc rảnh để bấm sang là tức thì. -->
 <link rel="prefetch" href="commissions.html">
@@ -429,6 +429,11 @@
       <div class="auth-msg" id="post-msg"></div>
 
       <form id="form-post" onsubmit="return false;">
+        <!-- Lấy fic từ repo viết: writing-repo.js -->
+        <div class="field">
+          <button type="button" class="mini-btn" id="pw-repo-mo" data-i18n="repo_btn">Get from writing repo</button>
+          <div class="pw-cho-anh" id="pw-repo" hidden></div>
+        </div>
         <div class="field">
           <label data-i18n="post_title">Title</label>
           <input type="text" id="pw-title" maxlength="200" required>
@@ -709,7 +714,7 @@
 <button id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top">↑</button>
 
 <!-- YouTube player ẩn — tự inject bằng JS -->
-<script src="assets/js/app.js?v=24"></script>
+<script src="assets/js/app.js?v=25"></script>
 <script src="assets/js/redesign.js?v=8"></script>
 <script src="assets/js/rehearsal.js?v=2"></script>
 <script src="assets/js/notes.js?v=5"></script>
@@ -722,7 +727,7 @@
      KHÔNG đụng gì tới phần Browse / danh sách truyện:
      phần đó dựng ở script cổ điển (giao diện đĩa than, dữ liệu từ fetchWorksFromDB).
      ============================================= -->
-<script type="module" src="assets/js/accounts.js?v=13"></script>
+<script type="module" src="assets/js/accounts.js?v=14"></script>
 
 <!-- Sở thú Pixel Mascot (GPL-3.0, mã nguồn & ghi công đặt trong thư mục mascots/) -->
 <link rel="stylesheet" href="mascots/site.css?v=1">
