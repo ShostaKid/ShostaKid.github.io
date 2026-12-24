@@ -454,6 +454,9 @@ footer{border-top:1px solid var(--border);padding:2rem 3rem;text-align:center;fo
 .pw-cho-muc b{font-family:var(--font-ui);font-size:0.72rem;letter-spacing:1.5px;text-transform:uppercase;
   color:var(--ui-head);display:block;margin-bottom:2px;font-weight:400;}
 .pw-cho-huy{margin-top:0.7rem;}
+/* Bảng "Lấy từ repo" (writing-repo.js), dùng lại khuôn bảng chọn chỗ đặt ảnh. */
+.pw-repo-ds{max-height:340px;}
+.pw-ch-actions{flex-wrap:wrap;}
 
 /* Nút Lưu tách hẳn khỏi phần chương bằng một vạch, để không trôi lẫn vào nhau. */
 .form-actions{margin-top:3rem;padding-top:2rem;border-top:1px solid var(--border);}
