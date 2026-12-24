@@ -1772,6 +1772,20 @@ Trước đây nhánh YouTube chỉ là một `<iframe>` thô: không tạm dừ
 
 ---
 
+## Gợi ý nhạc từ Releases trong các ô link nhạc (cập nhật 2026-12-24)
+
+`assets/js/track-picker.js` (script cổ điển, nạp sau `notes-admin.js`; CSS `.tp-*` trong `style.css`, chữ `tp_*`). Bấm vào ô link nhạc ở form Post
+(chung + từng chương), About hoặc Notes desk (`.pw-m-url`, `#nta-url`) là hiện danh sách file nhạc trong GitHub Releases, **mới tải lên xếp trước**, gõ để lọc.
+
+- Lấy từ `api.github.com/repos/ShostaKid/ShostaKid.github.io/releases` (công khai, có CORS, không cần khoá, 60 lượt/giờ/IP), giữ 60 giây. Lọc theo đuôi file nên
+  release ảnh (`Image`) không lẫn vào. Không tải được thì báo và vẫn dán link như cũ.
+- Tên gợi ý: đã dùng ở truyện nào thì lấy lại tên cũ (`fetchTrackChoices`), chưa thì `docTen()` dọn từ tên file (đuôi `_0_896` = đoạn cắt tính bằng giây → độ dài).
+- Chọn bản mới thay bản đang có link thì **thay tên và xoá Start/End** (thuộc về bản cũ); ô chưa có link thì tên tự gõ được giữ.
+- Ô link là `type="text"` (bàn phím `url` trên điện thoại khó gõ dấu cách). Chữ đang tìm dở mà rời ô thì **trả lại link cũ**, không để lọt vào `chapters.music`.
+- Nghe sự kiện ở `document` vì ô nhạc của chương được chép bằng `innerHTML` lúc chạy.
+
+---
+
 ## Lấy fic từ repo viết vào form Post (cập nhật 2026-12-24)
 
 Nút **"Lấy từ repo"** ở đầu form Post (cả fic) và ở từng khối chương (một file). Chỉ **điền ô**, không tự lưu; không có migration.

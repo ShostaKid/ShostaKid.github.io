@@ -403,6 +403,20 @@ footer{border-top:1px solid var(--border);padding:2rem 3rem;text-align:center;fo
 .pw-m-row{display:flex;gap:0.6rem;}
 .pw-m-row > *{flex:1;}
 .pw-ch .pw-music{margin-top:0.4rem;}
+/* Gợi ý nhạc từ GitHub Releases (track-picker.js) */
+.tp-cha{position:relative;}
+.tp-hop{position:absolute;scroll-margin-bottom:70px;z-index:30;box-sizing:border-box;max-height:300px;overflow-y:auto;overscroll-behavior:contain;
+  background:var(--cream);border:1px solid var(--gold);border-top:0;box-shadow:0 10px 24px rgba(0,0,0,.18);}
+.tp-muc{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:10px 12px;cursor:pointer;
+  border-bottom:1px solid var(--border);font-family:var(--f-sans);font-size:0.85rem;line-height:1.4;color:var(--ink);}
+.tp-muc:last-child{border-bottom:0;}
+.tp-muc:hover,.tp-muc.on{background:var(--cream2);}
+.tp-muc.on{box-shadow:inset 0 0 0 1px var(--gold);}
+.tp-dang .tp-ten{color:var(--ui-head);font-weight:600;}
+.tp-ten{min-width:0;overflow-wrap:anywhere;}
+.tp-phu{flex:none;font-size:0.75rem;color:var(--ui);font-variant-numeric:tabular-nums;}
+.tp-bao{padding:12px;font-family:var(--f-sans);font-size:0.85rem;color:var(--ui);}
+@media(max-width:768px){.tp-muc{flex-direction:column;gap:2px;}}
 
 .pw-ch{border:1px solid var(--border);border-left:1px solid var(--border);
   padding:1.1rem 1.2rem 1.2rem;margin-bottom:1.2rem;background:var(--cream2);
