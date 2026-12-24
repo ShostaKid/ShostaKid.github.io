@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wdth,wght@0,62.5..100,300..700;1,62.5..100,300..700&family=Noto+Serif+Display:ital,wght@0,400..600;1,400..600&family=Noto+Serif:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=20">
+<link rel="stylesheet" href="assets/css/style.css?v=21">
 <link rel="stylesheet" href="assets/css/redesign.css?v=14">
 <!-- Tải sẵn trang Commission trong lúc rảnh để bấm sang là tức thì. -->
 <link rel="prefetch" href="commissions.html">
@@ -293,7 +293,7 @@
         <div class="field-hint" data-i18n="post_html_hint">Simple HTML is allowed: &lt;em&gt;, &lt;br&gt;</div>
         <div class="section-heading" style="font-size:1rem;margin-top:2rem;" data-i18n="post_music">Music</div>
         <div class="pw-music" id="ab-music">
-          <input type="url" class="pw-m-url" data-i18n-ph="post_m_url" placeholder="Audio link">
+          <input type="text" inputmode="search" autocomplete="off" spellcheck="false" class="pw-m-url" data-i18n-ph="post_m_url" placeholder="Pick from your releases, or paste a link">
           <input type="text" class="pw-m-name" data-i18n-ph="post_m_name" placeholder="Track name">
           <div class="pw-m-row">
             <input type="number" class="pw-m-start" min="0" step="1" data-i18n-ph="post_m_start" placeholder="Start (seconds)">
@@ -513,7 +513,7 @@
         <div class="field-hint" style="margin-bottom:0.4rem;" data-i18n="post_m_yt_hint">YouTube: paste any video link.</div>
         <div class="field-hint" style="margin-bottom:0.8rem;" data-i18n="post_music_hint">Applies to every chapter. A chapter can override it below.</div>
         <div class="pw-music" id="pw-music-work">
-          <input type="url" class="pw-m-url" data-i18n-ph="post_m_url" placeholder="Audio link (GitHub Releases, archive.org…)">
+          <input type="text" inputmode="search" autocomplete="off" spellcheck="false" class="pw-m-url" data-i18n-ph="post_m_url" placeholder="Pick from your releases, or paste a link">
           <input type="text" class="pw-m-name" data-i18n-ph="post_m_name" placeholder="Track name shown to readers">
           <div class="pw-m-row">
             <input type="number" class="pw-m-start" min="0" step="1" data-i18n-ph="post_m_start" placeholder="Start (seconds)">
@@ -709,11 +709,12 @@
 <button id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top">↑</button>
 
 <!-- YouTube player ẩn — tự inject bằng JS -->
-<script src="assets/js/app.js?v=23"></script>
+<script src="assets/js/app.js?v=24"></script>
 <script src="assets/js/redesign.js?v=8"></script>
 <script src="assets/js/rehearsal.js?v=2"></script>
 <script src="assets/js/notes.js?v=5"></script>
 <script src="assets/js/notes-admin.js?v=2"></script>
+<script src="assets/js/track-picker.js?v=1"></script>
 
 <!-- =============================================
      TÀI KHOẢN — Supabase Auth

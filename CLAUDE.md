@@ -1769,3 +1769,17 @@ Trước đây nhánh YouTube chỉ là một `<iframe>` thô: không tạm dừ
   Quảng cáo phụ thuộc video / vùng / tài khoản người nghe nên kết quả test không đảm bảo mãi.
 - Chưa kiểm với YouTube thật trong môi trường dev (không tải được player); đã kiểm toàn bộ logic với IFrame API giả lập (tạm dừng, phát lại, lặp đoạn, hết bài, chặn nhúng,
   chặn tự phát, cùng bài khác mốc, Chamber). `yt-test.html` (trang thử nội bộ, không link từ đâu) đã xoá khỏi repo 12/2026; xem lại trong lịch sử git nếu cần.
+
+---
+
+## Gợi ý nhạc từ Releases trong các ô link nhạc (cập nhật 2026-12-24)
+
+`assets/js/track-picker.js` (script cổ điển, nạp sau `notes-admin.js`; CSS `.tp-*` trong `style.css`, chữ `tp_*`). Bấm vào ô link nhạc ở form Post
+(chung + từng chương), About hoặc Notes desk (`.pw-m-url`, `#nta-url`) là hiện danh sách file nhạc trong GitHub Releases, **mới tải lên xếp trước**, gõ để lọc.
+
+- Lấy từ `api.github.com/repos/ShostaKid/ShostaKid.github.io/releases` (công khai, có CORS, không cần khoá, 60 lượt/giờ/IP), giữ 60 giây. Lọc theo đuôi file nên
+  release ảnh (`Image`) không lẫn vào. Không tải được thì báo và vẫn dán link như cũ.
+- Tên gợi ý: đã dùng ở truyện nào thì lấy lại tên cũ (`fetchTrackChoices`), chưa thì `docTen()` dọn từ tên file (đuôi `_0_896` = đoạn cắt tính bằng giây → độ dài).
+- Chọn bản mới thay bản đang có link thì **thay tên và xoá Start/End** (thuộc về bản cũ); ô chưa có link thì tên tự gõ được giữ.
+- Ô link là `type="text"` (bàn phím `url` trên điện thoại khó gõ dấu cách). Chữ đang tìm dở mà rời ô thì **trả lại link cũ**, không để lọt vào `chapters.music`.
+- Nghe sự kiện ở `document` vì ô nhạc của chương được chép bằng `innerHTML` lúc chạy.
